@@ -1,4 +1,7 @@
 <?php
+
+//INICIAMOS EN GIT BASH Y CREAMOS EL PROYECTO CON EL NOMBRE DE TIENDA_ROPA
+
 //para conectar con la base de datos
 require_once 'config/db.php';
 
