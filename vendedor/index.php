@@ -1,0 +1,1 @@
+<h1>Interfaz del vendedor</h1>
