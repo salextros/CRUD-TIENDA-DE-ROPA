@@ -5,6 +5,17 @@
 //para conectar con la base de datos
 require_once 'config/db.php';
 
+// Iniciar sesión
+session_start();
+// Verificar si el usuario ya ha iniciado sesión, si es así, redirigirlo a la página correspondiente según su rol
+if (isset($_SESSION['rol'])) {
+    if ($_SESSION['rol'] === 'admin') {
+        header('Location: admin/index.php');
+    } else {
+        header('Location: vendedor/index.php');
+    }
+}
+
 // Verificar si se ha enviado el formulario de inicio de sesión
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Obtener los datos del formulario
@@ -18,12 +29,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 
     //validación de usuario y contraseña
-    if($user && $pass == $user['pass']) {
+    if ($user && $pass == $user['pass']) {
+        
+        // Guardar el rol del usuario en la sesión
+        $_SESSION['user_id'] = $user['id'];
+        $_SESSION['nombre'] = $user['nombre'];
+        $_SESSION['rol'] = $user['rol'];
+
         // Redireccionar según el rol del usuario
         if ($user['rol'] === 'admin') {
             header('Location: admin/index.php');
-
-        }else{
+        } else {
             header('Location: vendedor/index.php');
         }
         exit();
